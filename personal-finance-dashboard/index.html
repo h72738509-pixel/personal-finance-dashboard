@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#201f24">
+  <title>Finance — Personal Finance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Finance home"><span class="brand-mark">f</span> finance</a>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-page="transactions"><span class="nav-icon">⇅</span>Transactions</button>
+        <button class="nav-item" data-page="budgets"><span class="nav-icon">◉</span>Budgets</button>
+        <button class="nav-item" data-page="pots"><span class="nav-icon">♙</span>Pots</button>
+        <button class="nav-item" data-page="bills"><span class="nav-icon">▤</span>Recurring Bills</button>
+      </nav>
+      <button class="collapse-btn" id="collapseBtn"><span>⇤</span><span class="collapse-label">Minimize Menu</span></button>
+    </aside>
+    <main class="main-content">
+      <header class="mobile-header">
+        <a class="brand" href="#"><span class="brand-mark">f</span> finance</a>
+        <button class="icon-btn" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+      </header>
+      <div class="page-wrap">
+        <section class="page active" id="page-overview">
+          <div class="page-heading"><div><p class="eyebrow">YOUR MONEY, IN ONE PLACE</p><h1>Overview</h1></div><span class="date-label" id="todayLabel"></span></div>
+          <div class="summary-grid" id="overviewSummary"></div>
+          <div class="overview-grid">
+            <article class="panel overview-budgets"><div class="panel-heading"><h2>Budgets</h2><button class="text-link" data-goto="budgets">See Details <span>›</span></button></div><div id="overviewBudgets"></div></article>
+            <article class="panel overview-pots"><div class="panel-heading"><h2>Pots</h2><button class="text-link" data-goto="pots">See Details <span>›</span></button></div><div id="overviewPots"></div></article>
+            <article class="panel overview-transactions"><div class="panel-heading"><h2>Transactions</h2><button class="text-link" data-goto="transactions">View All <span>›</span></button></div><div id="overviewTransactions"></div></article>
+            <article class="panel overview-bills"><div class="panel-heading"><h2>Recurring Bills</h2><button class="text-link" data-goto="bills">See Details <span>›</span></button></div><div id="overviewBills"></div></article>
+          </div>
+        </section>
+        <section class="page" id="page-transactions">
+          <div class="page-heading"><div><p class="eyebrow">YOUR MONEY MOVEMENT</p><h1>Transactions</h1></div><button class="primary-btn" id="addTransactionBtn">＋ Add Transaction</button></div>
+          <div class="summary-grid compact" id="transactionSummary"></div>
+          <article class="panel">
+            <div class="toolbar">
+              <label class="search-box"><span>⌕</span><input id="transactionSearch" type="search" placeholder="Search transactions..." aria-label="Search transactions"></label>
+              <select id="transactionSort" aria-label="Sort transactions"><option value="newest">Latest</option><option value="oldest">Oldest</option><option value="az">A to Z</option><option value="za">Z to A</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select>
+              <select id="transactionCategory" aria-label="Filter by category"><option value="all">All Categories</option></select>
+              <select id="transactionType" aria-label="Filter by type"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Recipient / Sender</th><th>Category</th><th>Date</th><th class="align-right">Amount</th></tr></thead><tbody id="transactionsBody"></tbody></table></div>
+            <div class="pagination" id="transactionPagination"></div>
+          </article>
+        </section>
+        <section class="page" id="page-budgets">
+          <div class="page-heading"><div><p class="eyebrow">PLAN WITH CONFIDENCE</p><h1>Budgets</h1></div><button class="primary-btn" id="addBudgetBtn">＋ Add New Budget</button></div>
+          <div class="summary-grid compact" id="budgetSummary"></div>
+          <div class="budget-layout"><article class="panel"><div class="panel-heading"><h2>Spending Breakdown</h2><span class="muted">This month</span></div><div class="donut-area"><div class="donut" id="budgetDonut"><div class="donut-center"><strong id="budgetTotal">$0</strong><span>Spent this month</span></div></div><div class="legend" id="budgetLegend"></div></div></article><div class="budget-list" id="budgetList"></div></div>
+        </section>
+        <section class="page" id="page-pots">
+          <div class="page-heading"><div><p class="eyebrow">SMALL STEPS, BIG GOALS</p><h1>Savings Pots</h1></div><button class="primary-btn" id="addPotBtn">＋ Add New Pot</button></div>
+          <div class="summary-grid compact" id="potSummary"></div>
+          <div class="pot-grid" id="potGrid"></div>
+        </section>
+        <section class="page" id="page-bills">
+          <div class="page-heading"><div><p class="eyebrow">STAY ON TOP OF PAYMENTS</p><h1>Recurring Bills</h1></div></div>
+          <div class="summary-grid compact" id="billSummary"></div>
+          <article class="panel">
+            <div class="panel-heading bills-heading"><div><h2>All Recurring Bills</h2><p class="muted">Your regular payments in one place</p></div><label class="search-box bill-search"><span>⌕</span><input id="billSearch" type="search" placeholder="Search bills..." aria-label="Search bills"></label></div>
+            <div class="toolbar bill-toolbar"><select id="billSort" aria-label="Sort bills"><option value="date">Due date</option><option value="az">A to Z</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select><select id="billStatus" aria-label="Filter bill status"><option value="all">All statuses</option><option value="paid">Paid</option><option value="upcoming">Upcoming</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Bill / Merchant</th><th>Category</th><th>Due date</th><th>Status</th><th class="align-right">Amount</th></tr></thead><tbody id="billsBody"></tbody></table></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><p class="eyebrow">FINANCE MANAGER</p><h2 id="modalTitle">Add item</h2></div><button class="icon-btn close-modal" id="closeModal" aria-label="Close dialog">×</button></div><form id="modalForm"><div id="modalFields"></div><p class="form-error" id="formError" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveModal">Save</button></div></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
